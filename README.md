@@ -1,17 +1,24 @@
-# 9LabDNT
+# Lab 9 – Clima
 
-Chín bài lab Flutter cho Android và Web. Mỗi nhánh chứa một dự án Flutter.
+Clima tìm thời tiết theo thành phố hoặc vị trí thiết bị trên Android và Web. Màn hình ghi nguồn dữ liệu sau mỗi lần tải.
 
-| Bài | Dự án |
-| --- | --- |
-| [Lab1](https://github.com/HueNgoc/9LabDNT/tree/Lab1) | I Am Rich |
-| [Lab2](https://github.com/HueNgoc/9LabDNT/tree/Lab2) | Mi Card |
-| [Lab3](https://github.com/HueNgoc/9LabDNT/tree/Lab3) | Dice |
-| [Lab4](https://github.com/HueNgoc/9LabDNT/tree/Lab4) | Magic 8 Ball |
-| [Lab5](https://github.com/HueNgoc/9LabDNT/tree/Lab5) | Xylophone |
-| [Lab6](https://github.com/HueNgoc/9LabDNT/tree/Lab6) | Quizzler |
-| [Lab7](https://github.com/HueNgoc/9LabDNT/tree/Lab7) | Destini |
-| [Lab8](https://github.com/HueNgoc/9LabDNT/tree/Lab8) | BMI Calculator |
-| [Lab9](https://github.com/HueNgoc/9LabDNT/tree/Lab9) | Clima |
+## Chạy thử
 
-Mở thư mục dự án trong Android Studio và chọn máy ảo Android hoặc Chrome để chạy. Lab 9 ghi cách cấu hình OpenWeatherMap trong README của nhánh.
+```powershell
+flutter run -d chrome
+flutter run -d emulator-5554
+```
+
+Khi chưa có khóa OpenWeatherMap, app lấy dữ liệu từ [Open-Meteo](https://open-meteo.com/en/docs). Trên Web, cấp quyền vị trí khi được trình duyệt hỏi. Web geolocation cần trang phục vụ qua HTTPS hoặc localhost.
+
+## Dùng OpenWeatherMap
+
+Lấy khóa trong [tài khoản OpenWeatherMap](https://home.openweathermap.org/api_keys) và chạy với cấu hình riêng.
+
+```powershell
+flutter run -d chrome --dart-define=OPENWEATHERMAP_API_KEY=YOUR_KEY
+```
+
+Trong Android Studio, thêm `--dart-define=OPENWEATHERMAP_API_KEY=YOUR_KEY` vào **Additional run args** của cấu hình Flutter. Dùng khóa dành cho bài lab và giữ khóa ngoài kho mã nguồn. Giá trị truyền bằng `--dart-define` nằm trong bản client đã biên dịch, nên bản Web công khai cần gọi API qua máy chủ giữ khóa.
+
+Trong chế độ OpenWeatherMap, nhiệt độ thấp nhất và cao nhất là giá trị quan sát tại thời điểm hiện tại. Trong chế độ Open-Meteo, hai số này là dự báo thấp nhất và cao nhất trong ngày địa phương.
