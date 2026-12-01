@@ -1,0 +1,19 @@
+name: i_am_rich
+description: Lab 1 - I Am Rich
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.1.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - images/diamond.png
+dev_dependencies:
+  flutter_lints: 6.0.0
